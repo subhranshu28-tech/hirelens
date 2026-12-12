@@ -1,5 +1,7 @@
 # HireLens — AI Job & Internship Portal
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/subhranshu28-tech/hirelens)
+
 A full-stack campus hiring portal for **students**, **recruiters** and a **placement cell**. Roles are matched on evidence (skills + profile + job description), and every score comes with a reason and a list of gaps to close.
 
 Built with React + Vite + Tailwind CSS on the front end, and a zero-dependency Node HTTP API on top of SQLite (`node:sqlite`). AI features work **offline by default**, with optional support for any OpenAI-compatible model.
