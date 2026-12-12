@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: hirelens
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
+    startCommand: pnpm start
+    healthCheckPath: /api/health
+    envVars:
+      # Render terminates TLS, so mark the session cookie Secure.
+      - key: COOKIE_SECURE
+        value: "1"
+      # Optional: use any OpenAI-compatible model instead of the local engine.
+      # Set these in the Render dashboard (or uncomment and sync: false).
+      # - key: OPENAI_API_KEY
+      #   sync: false
+      # - key: OPENAI_BASE_URL
+      #   value: https://api.openai.com/v1
+      # - key: OPENAI_MODEL
+      #   value: gpt-4o-mini

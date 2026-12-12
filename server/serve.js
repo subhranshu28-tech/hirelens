@@ -3,10 +3,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleAPI } from './index.js';
+import { q } from './db.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, '..', 'dist');
 const PORT = Number(process.env.PORT || 8787);
+
+// Fresh containers (e.g. Render) start with an empty database — seed the demo
+// data so the deployed app is usable immediately.
+if (q.get('SELECT COUNT(*) AS n FROM users').n === 0) {
+  console.log('Empty database detected — seeding demo data...');
+  await import('./seed.js');
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',

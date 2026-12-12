@@ -55,7 +55,8 @@ export function parseCookies(header = '') {
 }
 
 export function sessionCookie(token, expires) {
-  return `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Expires=${expires.toUTCString()}`;
+  const secure = process.env.COOKIE_SECURE === '1' || (process.env.NODE_ENV === 'production' && process.env.COOKIE_SECURE !== '0');
+  return `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax;${secure ? ' Secure;' : ''} Expires=${expires.toUTCString()}`;
 }
 
 export function clearCookie() {

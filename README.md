@@ -71,6 +71,20 @@ The login screen also has one-tap demo buttons.
 
 ---
 
+## Deploy to Render
+
+The repo ships a [`render.yaml`](render.yaml) blueprint. After pushing to GitHub, open:
+
+<https://render.com/deploy?repo=https://github.com/subhranshu28-tech/hirelens>
+
+Render runs `pnpm install --frozen-lockfile && pnpm build`, starts `pnpm start`, and health-checks `/api/health`.
+
+No database setup is needed: on first boot the server creates `data/hirelens.db` and seeds the demo data automatically. Free instances have an ephemeral filesystem, so data resets whenever the service restarts — fine for a demo. To keep data, attach a Render disk and point `DATA_DIR` (or `DB_PATH`) at it.
+
+`COOKIE_SECURE=1` is already set in the blueprint. To switch AI features to a hosted model, add `OPENAI_API_KEY`, `OPENAI_BASE_URL` and `OPENAI_MODEL` in the Render dashboard.
+
+---
+
 ## AI: how it works
 
 **Default engine (no key, no network)**
